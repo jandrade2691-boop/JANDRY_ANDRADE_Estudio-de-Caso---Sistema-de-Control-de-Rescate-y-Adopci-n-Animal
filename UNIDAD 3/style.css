@@ -1,0 +1,131 @@
+/* ======================================================
+   DESIGN SYSTEM - Sistema de Rescates y Adopciones
+   Actividad #5 - Unidad 3
+   CSS3 PURO - Sin frameworks
+   ====================================================== */
+
+/* --- 1. CONFIGURACIÓN: VARIABLES :root --- */
+:root{
+  --primary: #2D6A4F;
+  --primary-dark: #1B4332;
+  --secondary: #40916C;
+  --success: #2A9D8F;
+  --warning: #E9C46A;
+  --danger: #E63946;
+  --danger-dark: #B91C2E;
+  --text: #1F2937;
+  --text-light: #6B7280;
+  --bg: #F6F8F5;
+  --white: #FFFFFF;
+  --border: #D1D5DB;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.10);
+  --shadow-hover: 0 8px 20px rgba(0,0,0,0.15);
+  --font: 'Segoe UI', Arial, sans-serif;
+}
+
+/* --- REGLA GENERAL: box-sizing + TIPOGRAFÍA BASE --- */
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* --- LAYOUT --- */
+.container{ max-width: 1100px; margin: 0 auto; padding: 20px; }
+.header{ background: var(--primary); color: var(--white); text-align: center; padding: 32px 16px; }
+.section{ background: var(--white); padding: 24px; margin-bottom: 24px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.section h2{ color: var(--primary); margin-bottom: 16px; border-bottom: 2px solid var(--secondary); padding-bottom: 8px; }
+.footer{ text-align: center; padding: 20px; color: var(--text-light); }
+
+/* --- PALETA --- */
+.palette{ display: flex; flex-wrap: wrap; gap: 12px; }
+.color-box{ padding: 20px; border-radius: var(--radius); color: var(--white); font-weight: bold; flex: 1; min-width: 140px; text-align: center; }
+.color-primary{ background: var(--primary); }
+.color-secondary{ background: var(--secondary); }
+.color-success{ background: var(--success); }
+.color-warning{ background: var(--warning); color: #333; }
+.color-danger{ background: var(--danger); }
+
+/* --- 2. BOTONES (4 pts) --- */
+/* Clase base reutilizable para evitar duplicación */
+.btn{
+  border: none; padding: 12px 20px; border-radius: 8px;
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  margin: 4px;
+}
+.btn-primary{ background: var(--primary); color: var(--white); }
+.btn-primary:hover{ background: var(--primary-dark); box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+.btn-primary:focus{ outline: 3px solid #95D5B2; outline-offset: 2px; }
+
+.btn-secondary{ background: var(--white); color: var(--primary); border: 2px solid var(--primary); }
+.btn-secondary:hover{ background: var(--primary); color: var(--white); }
+.btn-secondary:focus{ outline: 3px solid #95D5B2; outline-offset: 2px; }
+
+.btn-danger{ background: var(--danger); color: var(--white); }
+.btn-danger:hover{ background: var(--danger-dark); }
+.btn-danger:focus{ outline: 3px solid #FCA5A5; outline-offset: 2px; }
+
+/* --- FORMULARIOS --- */
+.form{ max-width: 500px; display: flex; flex-direction: column; gap: 16px; }
+.form-group{ display: flex; flex-direction: column; gap: 6px; }
+.form-group label{ font-weight: 600; }
+/* Selectores avanzados + padding + borde */
+.input, .select{
+  width: 100%; padding: 12px; border: 2px solid var(--border);
+  border-radius: 8px; font-size: 1rem; font-family: inherit; background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* Sombreado al hacer clic / foco */
+.input:focus, .select:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.20);
+  outline: none;
+}
+
+/* --- CARDS --- */
+.cards{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card{
+  background: var(--white); border: 1px solid #E5E7EB;
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex; flex-direction: column;
+}
+.card:hover{ transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.card img{ width: 100%; height: 180px; object-fit: cover; }
+.card-body{ padding: 16px; flex: 1; }
+.card-body h3{ color: var(--primary); margin-bottom: 8px; }
+.card-footer{ padding: 16px; border-top: 1px solid #E5E7EB; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* --- ALERTAS / BADGES --- */
+.badge{
+  display: inline-block; padding: 5px 12px; border-radius: 20px;
+  font-size: 0.85rem; font-weight: 700; margin: 3px; color: var(--white);
+}
+.badge-high{ background: var(--danger); }
+.badge-medium{ background: #F4A261; }
+.badge-low{ background: var(--success); }
+.badge-success{ background: var(--success); }
+.badge-warning{ background: var(--warning); color: #333; }
+
+.alert{ padding: 14px 16px; border-radius: 8px; margin-bottom: 12px; font-weight: 500; }
+.alert-success{ background: #D8F3DC; color: #1B4332; border-left: 5px solid var(--success); }
+.alert-warning{ background: #FEF3C7; color: #92400E; border-left: 5px solid var(--warning); }
+.alert-danger{ background: #FEE2E2; color: #991B1B; border-left: 5px solid var(--danger); }
+
+/* --- DISEÑO ADAPTABLE --- */
+@media (max-width: 600px){
+  .container{ padding: 12px; }
+  .section{ padding: 16px; }
+  .btn{ width: 100%; }
+  .card img{ height: 160px; }
+}
